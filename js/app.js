@@ -84,7 +84,15 @@ function textWidth(text,w){let s=0;for(const ch of text)s+=G[ch]||ch===" "?advAt
    HERO · «Sans Zulo» recorre los estados de los tres ejes
    ===================================================================== */
 const hcv=$("heroCv"),hx=hcv.getContext("2d");
-const HW=5600,HH=1300,HBASE=980,HTXT="Sans Zulo";
+// escritorio: «Sans Zulo» en una línea · móvil: «Sans» y debajo «Zulo» (más grande)
+let HW=5600,HH=1300,HBASE=980,HLINES=["Sans Zulo"],HLH=0;
+const HM_W=2800,HM_BASE=960,HM_LH=950;   // medidas del lienzo en móvil (dos líneas)
+function heroMode(){
+  const two=window.matchMedia("(max-width:760px)").matches;
+  if(two){HW=HM_W;HBASE=HM_BASE;HLH=HM_LH;HH=HM_BASE+HM_LH+330;HLINES=["Sans","Zulo"]}
+  else{HW=5600;HH=1300;HBASE=980;HLH=0;HLINES=["Sans Zulo"]}
+  hcv.style.aspectRatio=HW+"/"+HH;
+}
 const KF=[[3000,10,0],[3000,10,10],[3000,26,10],[3000,26,0],[1500,18,5],[0,26,0],[0,26,10],[0,10,10],[0,10,0],[1500,10,4]];
 const SEG=1.2,HOLD=0.1;
 let heroFill="#f1f0ea";
@@ -104,12 +112,20 @@ function drawHero(T,P,Gr){
   hx.setTransform(1,0,0,1,0,0);hx.clearRect(0,0,hcv.width,hcv.height);
   hx.setTransform(k,0,0,k,0,0);
   const w=weights(T,P,Gr),L=[];
-  const tw=textWidth(HTXT,w);
-  textRings(HTXT,(HW-tw)/2,HBASE,1,w,L);
+  HLINES.forEach((ln,i)=>{const tw=textWidth(ln,w);textRings(ln,(HW-tw)/2,HBASE+i*HLH,1,w,L)});
   drawRings(hx,L,{fill:heroFill,bw:0,minT:1.6/k},1);
 }
-hcv.style.aspectRatio=HW+"/"+HH;
-sizeHero();window.addEventListener("resize",()=>{sizeHero()});
+heroMode();
+sizeHero();window.addEventListener("resize",()=>{heroMode();sizeHero()});
+// móvil: el hero ocupa siempre la pantalla entera (Safari cambia el alto con su barra; se toma el mayor valor)
+function fitHero(){
+  const el=$("hero");
+  if(window.matchMedia("(max-width:760px)").matches){
+    const vv=window.visualViewport?window.visualViewport.height:0;
+    el.style.minHeight=Math.max(window.innerHeight,document.documentElement.clientHeight,vv)+"px";
+  }else el.style.minHeight="";
+}
+fitHero();window.addEventListener("resize",fitHero);window.addEventListener("orientationchange",fitHero);window.addEventListener("load",fitHero);
 if(RM){drawHero(3000,10,0)}
 else{
   const t0=performance.now();
@@ -513,5 +529,5 @@ $("docBtn").addEventListener("click",documentar);
 /* =====================================================================
    API DE PRUEBAS · acceso desde la consola del navegador (window.__SZ)
    ===================================================================== */
-window.__SZ={st,go,S,documentar,compute,heroState,drawHero};
+window.__SZ={textWidth,weights,st,go,S,documentar,compute,heroState,drawHero};
 })();
