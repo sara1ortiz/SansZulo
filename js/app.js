@@ -158,14 +158,6 @@ function heroScroll(){
   if(!hpRaf)hpRaf=requestAnimationFrame(heroStep);
 }
 window.addEventListener("scroll",heroScroll,{passive:true});heroScroll();
-// --- Hero · línea naranja (solo escritorio) justo en el punto medio entre la frase del hero y «Cada vez caben menos…»
-function placeLine(){
-  const a=document.querySelector(".hero-dl").getBoundingClientRect(),b=document.querySelector(".hook").getBoundingClientRect();
-  $("oline").style.top=(((a.bottom+b.top)/2)+window.scrollY)+"px";
-}
-window.addEventListener("resize",placeLine);window.addEventListener("load",placeLine);
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(placeLine);
-placeLine();
 
 
 /* =====================================================================

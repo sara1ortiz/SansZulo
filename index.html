@@ -39,6 +39,8 @@ button{cursor:pointer}
 #hero{--hp:0;background:#0b0b0c;color:#f1f0ea;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:clamp(24px,5vh,64px) var(--pad)}
   .hero-top{display:flex;align-items:center;justify-content:center;gap:clamp(4px,1vw,20px);width:100%}
 .dl-ic{flex:none;margin-top:-4px}
+.btn.main.hero-dl:hover{background:transparent;border-color:currentColor;color:inherit}
+.btn.main.hero-dl:active{background:var(--acc);border-color:var(--acc);color:#fff}
 .hero-dl{display:inline-flex;align-items:center;gap:10px;margin-top:clamp(18px,3vh,30px);text-decoration:none;text-align:center}
 .hero-sub{font-size:clamp(16px,1.6vw,22px);font-weight:400;line-height:1.35;text-align:center;max-width:58ch;margin:clamp(-60px,-4.5vh,-24px) 0 0;text-wrap:balance}
 #heroCv{width:min(70vw,1240px);height:auto;display:block;flex:0 1 auto}
@@ -59,9 +61,8 @@ button{cursor:pointer}
 .axes .nm{font-weight:400;font-size:17px}
 .axes .ln{height:3px;border-radius:3px;background:var(--acc);width:100%}
 .axes .mt{font-size:17px;color:#3b3b3b;white-space:nowrap}
-.oline{position:absolute;left:var(--pad);right:var(--pad);height:1.5px;border:0;margin:0;background:var(--acc);top:0;pointer-events:none}
 body{position:relative}
-@media (max-width:760px){.pitch{grid-template-columns:1fr}.card{border-radius:36px}.card.wide{padding-left:18px;padding-right:18px}.axes{gap:16px;margin-top:20px}.axes .row{grid-template-columns:minmax(0,1.05fr) 18px minmax(0,1fr) 18px minmax(0,1fr);gap:8px}.axes .nm,.axes .mt{font-size:13px;line-height:1.2;white-space:normal}.axes .mt{text-align:center}.oline{display:none}}
+@media (max-width:760px){.pitch{grid-template-columns:1fr}.card{border-radius:36px}.card.wide{padding-left:18px;padding-right:18px}.axes{gap:16px;margin-top:20px}.axes .row{grid-template-columns:minmax(0,1.05fr) 18px minmax(0,1fr) 18px minmax(0,1fr);gap:8px}.axes .nm,.axes .mt{font-size:13px;line-height:1.2;white-space:normal}.axes .mt{text-align:center}}
 
 /* CAMPOS REDONDEADOS */
 label.f{display:block;margin-bottom:16px}
@@ -375,7 +376,6 @@ footer{font-size:14px}
   </div>
 </div>
 
-<hr class="oline" id="oline" aria-hidden="true">
 <!-- ============ SCRIPTS ============ -->
 <script src="js/rings.js"></script>
 <script src="js/app.js"></script>
