@@ -5,11 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sans Zulo — tipografía variable experimental</title>
 <meta name="description" content="Sans Zulo: tipografía variable de círculos que se agobia con el precio del alquiler.">
+<!-- =====================================================================
+     SANS ZULO · web de la tipografía
+     Estructura:  1 HERO · 2 CONCEPTO · 3 SIMULADOR · 4 INSPECTOR · 5 EDITOR · 6 PIE · 7 VENTANA DE INFO
+     Estilos: bloque <style> (abajo) · Lógica: js/rings.js (datos) + js/app.js (comportamiento)
+     ===================================================================== -->
+
 <style>
+/* FUENTES · TeX Gyre Heros (textos) y Sans Zulo */
 @font-face{font-family:"TeX Gyre Heros";src:url("fonts/texgyreheros-regular.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"TeX Gyre Heros";src:url("fonts/texgyreheros-bold.otf") format("opentype");font-weight:700;font-style:normal;font-display:swap}
 @font-face{font-family:"TeX Gyre Heros";src:url("fonts/texgyreheros-italic.otf") format("opentype");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"Sans Zulo";src:url("fonts/SansZulo-VF.ttf") format("truetype");font-weight:400;font-display:block}
+/* VARIABLES Y BASE · colores, tipografía, títulos */
 :root{--bg:#fff;--fg:#0b0b0c;--mut:#6f6f6f;--line:#e6e6e6;--field:#d6d6d6;--track:#d4d4d4;--acc:#ff5400;--pad:clamp(20px,5vw,72px);--r:999px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -130,6 +138,8 @@ input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-
 .modal-card code{background:#f1f1f1;padding:1px 7px;border-radius:6px;font-size:.92em}
 .modal-x{position:absolute;top:16px;right:16px;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--field);background:#fff;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center}
 .modal-x:hover{border-color:var(--fg)}
+.modal-card h3{padding-right:64px}
+@media (max-width:760px){.modal-card h3{padding-right:48px}.modal-x{top:14px;right:14px;width:34px;height:34px;font-size:18px}}
 
 /* INSPECTOR */
 .insp-intro{color:var(--mut);max-width:60ch;text-wrap:balance}
@@ -178,13 +188,45 @@ footer a{justify-self:end}
 footer .flogo{height:48px;width:auto;display:block}
 footer a{color:#fff;text-decoration:none;display:inline-flex;gap:9px;align-items:center;border:0}
 
+/* RESPONSIVE · tablet y móvil (lo exclusivo de móvil va en bloques max-width:760px) */
 @media (max-width:860px){.sim-grid,.insp,.play{grid-template-columns:1fr}.sim-head{flex-direction:column;gap:14px}.sim-head .info-btn{margin-bottom:6px}}
 @media (max-width:760px){#hero{padding:24px 12px}#heroCv{width:100vw}.hero-top{gap:0}.hero-iso{width:56vw;margin:-17vw auto 0}.hero-sub{margin-top:clamp(20px,3.5vh,36px)}.hero-sub{padding:0 12px}.fields{grid-template-columns:1fr 1fr}.modal-card{border-radius:26px}.steps li{font-size:15px}}
+@media (max-width:760px){#hero{min-height:100vh;min-height:100lvh}.sim-sub,.preview-hint{font-size:15px;line-height:1.35;margin-bottom:10px}.sim-sub{margin-bottom:14px}}
+@media (max-width:760px){
+body{font-size:15px}
+h2{font-size:23px}
+.hero-sub{font-size:14px}
+.hook{font-size:21px}
+.card h3{font-size:18px;margin-bottom:10px}
+.card p{font-size:14.5px}
+.axes .nm,.axes .mt{font-size:12px}
+.sim-sub,.preview-hint{font-size:13px}
+label.f>span{font-size:12.5px;margin-bottom:4px}
+.f input[type=text],.f input[type=number],.f-pill{font-size:16px;padding:8px 16px}
+.suf i{font-size:14px;right:14px}
+.suf.dd .chev{font-size:18px;width:34px;height:34px;right:8px}
+.dd-list li{font-size:14px;padding:8px 12px 5px}
+.btn{font-size:14px;padding:13px 22px 9px}
+.info-btn{font-size:13px;padding:10px 18px 6px;margin-bottom:16px!important}
+.sim-sub{margin:0 0 4px!important}.preview-hint{margin:0 0 2px!important}
+.hint,.linkbtn{font-size:12.5px}
+.res-line{font-size:15px}
+.res-sub{font-size:14.5px}
+.gauge .pct{font-size:17px}
+.gauge .bubble{font-size:14px;padding:2px 12px}
+.nav button{width:46px;height:46px;font-size:20px}
+.nav .lab{font-size:13px}.nav .lab b{font-size:24px}
+.ctl .t,.sub,.tools{font-size:13px}
+.modal-card h3{font-size:20px}
+.modal-card p,.steps li{font-size:14px}
+footer{font-size:14px}
+}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gauge *{transition:none!important}}
 </style>
 </head>
 <body>
 
+<!-- ============ 1 · HERO ============ -->
 <header id="hero">
   <div class="hero-top">
     <canvas id="heroCv" role="img" aria-label="Sans Zulo"></canvas>
@@ -193,6 +235,7 @@ footer a{color:#fff;text-decoration:none;display:inline-flex;gap:9px;align-items
   <p class="hero-sub">Una tipografía variable experimental para hacer visible el esfuerzo salarial y la especulación inmobiliaria en Madrid</p>
 </header>
 
+<!-- ============ 2 · CONCEPTO · frase, tarjetas y 3 ejes ============ -->
 <section id="concepto" aria-label="Presentación">
   <p class="hook">Cada vez caben menos metros cuadrados en el mismo sueldo.</p>
   <div class="pitch">
@@ -215,6 +258,7 @@ footer a{color:#fff;text-decoration:none;display:inline-flex;gap:9px;align-items
   </div>
 </section>
 
+<!-- ============ 3 · SIMULADOR · datos de la persona + resultado + exportar ============ -->
 <section id="simulador" aria-labelledby="h-sim">
   <div class="sim-head">
     <h2 id="h-sim">Ajusta tu situación y descubre cuánto espacio te puedes permitir</h2>
@@ -255,6 +299,7 @@ footer a{color:#fff;text-decoration:none;display:inline-flex;gap:9px;align-items
   </div>
 </section>
 
+<!-- ============ 4 · INSPECTOR · glifo a glifo ============ -->
 <section id="inspector" aria-labelledby="h-insp">
   <h2 id="h-insp">La burbuja inmobiliaria en cada glifo</h2>
   <p class="insp-intro">Prueba hasta dónde aguanta cada letra.</p>
@@ -268,21 +313,22 @@ footer a{color:#fff;text-decoration:none;display:inline-flex;gap:9px;align-items
       </div>
     </div>
     <div>
-      <div class="ctl"><div class="t"><span>Tu sueldo</span><b id="vT">3000</b></div><input type="range" id="sT" min="0" max="3000" step="10" value="3000"></div>
-      <div class="ctl"><div class="t"><span>Precio m²</span><b id="vP">10</b></div><input type="range" id="sP" min="10" max="26" step="0.1" value="10"></div>
+      <div class="ctl"><div class="t"><span>Tu sueldo</span><b id="vT">3000 €</b></div><input type="range" id="sT" min="0" max="3000" step="10" value="3000"></div>
+      <div class="ctl"><div class="t"><span>Precio m²</span><b id="vP">10 €</b></div><input type="range" id="sP" min="10" max="26" step="0.1" value="10"></div>
       <div class="ctl"><div class="t"><span>Compañeros de piso</span><b id="vG">0</b></div><input type="range" id="sG" min="0" max="10" step="1" value="0"></div>
       <p><button class="btn" id="animBtn">Animar</button> <button class="btn" id="resetBtn">Restablecer</button></p>
     </div>
   </div>
 </section>
 
+<!-- ============ 5 · EDITOR LIBRE · escribe, ajusta y exporta ============ -->
 <section id="editor" aria-labelledby="h-play">
   <h2 id="h-play">Experimenta con Sans Zulo</h2>
   <div class="play">
     <div class="pg-wrap"><canvas id="pgCv" width="3200" height="2000" role="img" aria-label="Tu texto en Sans Zulo"></canvas><input class="pg-in" id="pgText" type="text" value="Sans Zulo" maxlength="200" aria-label="Escribe tu texto" autocomplete="off" spellcheck="false"><p class="preview-hint">Haz clic sobre el texto y escribe.</p></div>
     <div>
-      <div class="ctl"><div class="t"><span>Tu sueldo</span><b id="pvT">3000</b></div><input type="range" id="pT" min="0" max="3000" step="10" value="3000"></div>
-      <div class="ctl"><div class="t"><span>Precio m²</span><b id="pvP">10</b></div><input type="range" id="pP" min="10" max="26" step="0.1" value="10"></div>
+      <div class="ctl"><div class="t"><span>Tu sueldo</span><b id="pvT">3000 €</b></div><input type="range" id="pT" min="0" max="3000" step="10" value="3000"></div>
+      <div class="ctl"><div class="t"><span>Precio m²</span><b id="pvP">10 €</b></div><input type="range" id="pP" min="10" max="26" step="0.1" value="10"></div>
       <div class="ctl"><div class="t"><span>Compañeros de piso</span><b id="pvG">0</b></div><input type="range" id="pG" min="0" max="10" step="1" value="0"></div>
       <div class="ctl-group">
         <div class="ctl-row">
@@ -297,6 +343,7 @@ footer a{color:#fff;text-decoration:none;display:inline-flex;gap:9px;align-items
   </div>
 </section>
 
+<!-- ============ 6 · PIE ============ -->
 <footer>
   <span>Diseñado por Sara Ortiz Cardo • 2026</span>
   <img class="flogo" src="img/logo-d.png" alt="Logo de Sara Ortiz Cardo" width="400" height="250">
@@ -305,6 +352,7 @@ footer a{color:#fff;text-decoration:none;display:inline-flex;gap:9px;align-items
     @demonspirale</a>
 </footer>
 
+<!-- ============ 7 · VENTANA «¿Cómo se calcula el agobio?» ============ -->
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
   <div class="modal-card">
     <button class="modal-x" id="modalX" aria-label="Cerrar">×</button>
@@ -320,6 +368,7 @@ footer a{color:#fff;text-decoration:none;display:inline-flex;gap:9px;align-items
 </div>
 
 <hr class="oline" id="oline" aria-hidden="true">
+<!-- ============ SCRIPTS ============ -->
 <script src="js/rings.js"></script>
 <script src="js/app.js"></script>
 </body>

@@ -1,12 +1,17 @@
 (function(){
 "use strict";
+/* =====================================================================
+   UTILIDADES · atajos y formato
+   ===================================================================== */
 const $=id=>document.getElementById(id);
 const RM=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const fmt=(n,d=0)=>n.toLocaleString("es-ES",{minimumFractionDigits:d,maximumFractionDigits:d});
 
-/* ---------- DATOS: precio medio del alquiler por municipio (€/m²) ----------
-   Fuente: Idealista, informe de precios de alquiler de la Comunidad de Madrid, noviembre de 2026. */
+/* =====================================================================
+   DATOS · precio medio del alquiler por municipio (€/m²)
+   ===================================================================== */
+/* Fuente: Idealista, informe de precios de alquiler de la Comunidad de Madrid, noviembre de 2026. */
 const DATA_SOURCE="Idealista, noviembre de 2026";
 const TOWNS={
 "Madrid":23.5,"Alcalá de Henares":14.1,"Alcobendas":18.1,"Alcorcón":15.6,"Aranjuez":13.3,"Arganda":13.8,
@@ -30,7 +35,10 @@ function findTown(q){
   return{state:"none"};
 }
 
-/* ---------- Motor de círculos (hero, inspector y exportación) ---------- */
+/* =====================================================================
+   MOTOR DE CÍRCULOS · interpolación de los ejes y dibujo (hero, inspector, simulador y exportación)
+   ===================================================================== */
+
 const SZ=window.SZ, G=SZ.glyphs, ORDER=SZ.order;
 function weights(T,P,Gr){ // trilinear sobre las 8 esquinas (t,p,g) → índice t*4+p*2+g
   const wt=clamp(T/3000,0,1), wp=clamp((P-10)/16,0,1), wg=clamp(Gr/10,0,1), w=new Array(8);
@@ -109,7 +117,7 @@ else{
   (function hl(){try{const [T,P,Gr]=heroState(fx?parseFloat(fx[1]):(performance.now()-t0)/1000);drawHero(T,P,Gr)}catch(e){}requestAnimationFrame(hl)})();
 }
 
-// fondo y tinta del hero cambian con el scroll: negro -> blanco
+// --- Hero · fondo y tinta cambian con el scroll: negro -> blanco ---
 const heroEl=$("hero");
 let hp=0,hpTarget=0,hpRaf=0;
 function heroApply(){
@@ -130,7 +138,7 @@ function heroScroll(){
   if(!hpRaf)hpRaf=requestAnimationFrame(heroStep);
 }
 window.addEventListener("scroll",heroScroll,{passive:true});heroScroll();
-// línea naranja (solo escritorio) justo en el punto medio entre la frase del hero y «Cada vez caben menos…»
+// --- Hero · línea naranja (solo escritorio) justo en el punto medio entre la frase del hero y «Cada vez caben menos…»
 function placeLine(){
   const a=document.querySelector(".hero-sub").getBoundingClientRect(),b=document.querySelector(".hook").getBoundingClientRect();
   $("oline").style.top=(((a.bottom+b.top)/2)+window.scrollY)+"px";
@@ -165,6 +173,7 @@ const st={name:"",sal:null,mates:null,town:null,valid:false,price:null,asf:null,
 const simCv=$("simCv"),sx=simCv.getContext("2d");
 
 let simAxes={T:3000,P:10,G:0},simOn=false,simCaret=false;
+// --- Simulador · vista previa del municipio ---
 // en móvil el recuadro del municipio es más alto y estrecho para que la tipografía se lea más grande
 function sizeSim(){
   const m=window.innerWidth<=760,w=m?1600:3200,hh=800;
@@ -208,6 +217,7 @@ simText.addEventListener("input",()=>{
 });
 simText.addEventListener("blur",()=>{clearTimeout(simTimer);const r=findTown(simText.value.trim());if(r.state==="ok"){$("fTown").value=r.name;compute(true)}});
 
+// --- Simulador · desplegable de municipios ---
 // desplegable de municipios registrados dentro del propio campo
 const townList=$("townList"),fTown=$("fTown");
 const NAMES=Object.keys(TOWNS).sort((a,b)=>a.localeCompare(b,"es"));
@@ -240,6 +250,7 @@ fTown.addEventListener("keydown",e=>{
   else if(e.key==="Escape")ddClose();
 },true);
 
+// --- Simulador · cálculo del agobio y resultado ---
 function compute(forceTown){
   const sal=parseFloat($("fSal").value), m2in=parseFloat($("fM2").value);
   const matesRaw=$("fMates").value;
@@ -291,6 +302,7 @@ function renderIdle(msg){
   $("gaugeWrap").hidden=true;$("rl2").textContent="";$("docBtn").disabled=true;
 }
 ["fName","fSal","fMates","fM2"].forEach(i=>$(i).addEventListener("input",()=>compute(false)));
+// --- Simulador · conexión campo municipio <-> vista previa ---
 // el municipio se conecta con los datos al terminar de escribirlo
 let townTimer=null;
 $("fTown").addEventListener("input",()=>{
@@ -367,7 +379,7 @@ document.addEventListener("keydown",e=>{
 const sT=$("sT"),sP=$("sP"),sG=$("sG");
 function syncSliders(){
   sT.value=S.T;sP.value=S.P;sG.value=S.G;[sT,sP,sG].forEach(paintRange);
-  $("vT").textContent=fmt(S.T);$("vP").textContent=fmt(S.P,1);$("vG").textContent=Math.round(S.G);
+  $("vT").textContent=fmt(S.T)+" €";$("vP").textContent=fmt(S.P,1)+" €";$("vG").textContent=Math.round(S.G);
 }
 [["T",sT],["P",sP],["G",sG]].forEach(([k,el])=>el.addEventListener("input",()=>{S[k]=k==="G"?Math.round(el.value):parseFloat(el.value);syncSliders();dirty=true}));
 $("resetBtn").addEventListener("click",()=>{S.anim=false;$("animBtn").textContent="Animar";S.T=3000;S.P=10;S.G=0;syncSliders();dirty=true});
@@ -410,7 +422,7 @@ function paintPlay(){
 const pT=$("pT"),pP=$("pP"),pG=$("pG"),pB=$("pB");
 function syncPlay(){
   [pT,pP,pG,pB].forEach(paintRange);
-  $("pvT").textContent=fmt(PG.T);$("pvP").textContent=fmt(PG.P,1);$("pvG").textContent=Math.round(PG.G);$("pvB").textContent=fmt(PG.bw,1);
+  $("pvT").textContent=fmt(PG.T)+" €";$("pvP").textContent=fmt(PG.P,1)+" €";$("pvG").textContent=Math.round(PG.G);$("pvB").textContent=fmt(PG.bw,1);
 }
 [["T",pT],["P",pP],["G",pG],["bw",pB]].forEach(([k,el])=>el.addEventListener("input",()=>{PG[k]=k==="G"?Math.round(el.value):parseFloat(el.value);syncPlay();paintPlay()}));
 [["fill","pFill"],["stroke","pStroke"],["bg","pBg"]].forEach(([k,id])=>$(id).addEventListener("input",e=>{PG[k]=e.target.value;paintPlay()}));
@@ -498,5 +510,8 @@ async function documentar(){
   },"image/png");
 }
 $("docBtn").addEventListener("click",documentar);
+/* =====================================================================
+   API DE PRUEBAS · acceso desde la consola del navegador (window.__SZ)
+   ===================================================================== */
 window.__SZ={st,go,S,documentar,compute,heroState,drawHero};
 })();
