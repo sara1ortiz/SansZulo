@@ -122,7 +122,7 @@ function fitHero(){
   const el=$("hero");
   if(window.matchMedia("(max-width:760px)").matches){
     const vv=window.visualViewport?window.visualViewport.height:0;
-    el.style.minHeight=Math.max(window.innerHeight,document.documentElement.clientHeight,vv)+"px";
+    el.style.minHeight=(Math.max(window.innerHeight,document.documentElement.clientHeight,vv)+110)+"px";   // +110: margen extra de negro por si Safari mide corto
   }else el.style.minHeight="";
 }
 fitHero();window.addEventListener("resize",fitHero);window.addEventListener("orientationchange",fitHero);window.addEventListener("load",fitHero);
