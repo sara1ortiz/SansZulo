@@ -289,11 +289,12 @@ function compute(forceTown){
     renderIdle(msg);return}
   const m=clamp(mates,0,10), s=clamp(sal,0,20000);
   const price=TOWNS[town];
-  const rent=price*clamp(m2in,1,500);            // alquiler = precio €/m² × m² buscados
-  const ratio=s>0?rent/s:1;                      // esfuerzo = alquiler / sueldo
+  const total=price*clamp(m2in,1,500);           // alquiler total = precio €/m² × m² de la vivienda
+  const rent=total/(m+1);                        // tu parte = alquiler total ÷ (compañeros + 1)
+  const ratio=s>0?rent/s:1;                      // esfuerzo = tu parte / sueldo
   const asf=clamp(ratio,0,1)*100;                // nivel de asfixia (%)
   const m2=s>0?SAFE*s/price:0;                   // m² con el 30 % del sueldo
-  Object.assign(st,{town,sal:s,mates:m,price,rent,asf,m2});
+  Object.assign(st,{town,sal:s,mates:m,price,rent,total,asf,m2});
   // ejes: tamaño = holgura sobre el 30 %, proximidad = €/m², grosor = nº de compañeros
   const T=3000*(1-clamp((ratio-SAFE)/(1-SAFE),0,1));
   const P=clamp(price,10,26), Gr=clamp(m,0,10);
@@ -303,7 +304,9 @@ function compute(forceTown){
   const pos=asf+"%";
   $("gFill").style.width=pos;$("gKnob").style.left=pos;$("gPct").style.left=pos;$("gPct").textContent=fmt(asf)+"%";
   $("gBubble").textContent=fmt(rent)+"€";$("gBubble").style.left="calc("+pos+" + 22px)";
-  $("rl2").innerHTML=`Destinarías <b>${fmt(rent)} €/mes</b> al alquiler, el <b>${fmt(asf)} %</b> de tu sueldo.`;
+  $("rl2").innerHTML=m>0
+    ?`Destinarías <b>${fmt(rent)} €/mes</b> al alquiler (tu parte de ${fmt(total)} € entre ${m+1}), el <b>${fmt(asf)} %</b> de tu sueldo.`
+    :`Destinarías <b>${fmt(rent)} €/mes</b> al alquiler, el <b>${fmt(asf)} %</b> de tu sueldo.`;
   if(document.activeElement!==simText)simText.value=town;
   paintSim();
   $("docBtn").disabled=false;
