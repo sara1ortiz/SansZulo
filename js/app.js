@@ -133,16 +133,17 @@ else{
   (function hl(){try{const [T,P,Gr]=heroState(fx?parseFloat(fx[1]):(performance.now()-t0)/1000);drawHero(T,P,Gr)}catch(e){}requestAnimationFrame(hl)})();
 }
 
-// --- Hero · fondo y tinta cambian con el scroll: negro -> blanco ---
+// --- Hero · fondo y tinta cambian con el scroll: naranja -> blanco ---
 const heroEl=$("hero");
 let hp=0,hpTarget=0,hpRaf=0;
 const themeMeta=document.querySelector('meta[name="theme-color"]');
 function heroApply(){
-  const p=hp,bg=Math.round(11+(255-11)*p), fg=Math.round(241*(1-p)+11*p);
-  heroEl.style.background=`rgb(${bg},${bg},${bg})`;
+  const p=hp, fg=Math.round(241*(1-p)+11*p);
+  const bgc=`rgb(255,${Math.round(84+171*p)},${Math.round(255*p)})`;   // fondo del hero: naranja -> blanco
+  heroEl.style.background=bgc;
   // el fondo de la página y el color de la barra del navegador siguen al hero: así no asoma blanco por abajo ni en el rebote del scroll
-  document.documentElement.style.backgroundColor=`rgb(${bg},${bg},${bg})`;
-  if(themeMeta)themeMeta.setAttribute("content",`rgb(${bg},${bg},${bg})`);
+  document.documentElement.style.backgroundColor=bgc;
+  if(themeMeta)themeMeta.setAttribute("content",bgc);
   heroEl.style.setProperty("--hp",p.toFixed(3));
   heroEl.style.color=`rgb(${fg},${fg},${fg})`;
   heroFill=`rgb(${fg},${fg},${Math.round(234*(1-p)+12*p)})`;
@@ -299,7 +300,7 @@ function compute(forceTown){
   const T=3000*(1-clamp((ratio-SAFE)/(1-SAFE),0,1));
   const P=clamp(price,10,26), Gr=clamp(m,0,10);
   simAxes={T,P,G:Gr};st.axes={T,P,G:Gr};
-  $("rl1").textContent=`Nivel de asfixia en ${town}: ${fmt(asf)}%`;
+  $("rl1").textContent=`Nivel de asfixia en ${town}: ${fmt(asf)}%`;$("rl1").classList.remove("idle");
   $("gaugeWrap").hidden=false;
   const pos=asf+"%";
   $("gFill").style.width=pos;$("gKnob").style.left=pos;$("gPct").style.left=pos;$("gPct").textContent=fmt(asf)+"%";
@@ -313,7 +314,7 @@ function compute(forceTown){
 }
 function renderIdle(msg){
   simAxes={T:3000,P:10,G:0};paintSim();
-  $("rl1").textContent=msg||"Faltan campos por rellenar";
+  $("rl1").textContent=msg||"Faltan campos por rellenar";$("rl1").classList.add("idle");   // aviso en gris claro y sin negrita
   $("gaugeWrap").hidden=true;$("rl2").textContent="";$("docBtn").disabled=true;
 }
 ["fName","fSal","fMates","fM2"].forEach(i=>$(i).addEventListener("input",()=>compute(false)));
