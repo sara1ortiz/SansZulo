@@ -235,6 +235,16 @@ label.f>span{font-size:12.5px;margin-bottom:4px}
 footer{font-size:14px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.gauge *{transition:none!important}}
+
+/* CURSOR · círculo naranja solo con contorno, dibujado por JS (js/app.js); blanco sobre el hero naranja y el footer */
+@media (hover:hover) and (pointer:fine){
+  html.cc,html.cc *{cursor:none!important}
+  html.cc input[type=text],html.cc input[type=number],html.cc [contenteditable]{cursor:text!important}
+}
+#cursorSZ{position:fixed;left:0;top:0;width:28px;height:28px;margin:-14px 0 0 -14px;border:2px solid #ff5400;border-radius:50%;box-sizing:border-box;pointer-events:none;z-index:10000;opacity:0;transition:opacity .15s,border-width .18s,border-color .15s,width .18s,height .18s,margin .18s;will-change:transform}
+#cursorSZ.on{opacity:1}
+#cursorSZ.blanco{border-color:#fff}
+#cursorSZ.down{border-width:7px;width:22px;height:22px;margin:-11px 0 0 -11px}
 </style>
 </head>
 <body>

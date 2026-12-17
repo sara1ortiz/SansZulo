@@ -145,6 +145,7 @@ function heroApply(){
   document.documentElement.style.backgroundColor=bgc;
   if(themeMeta)themeMeta.setAttribute("content",bgc);
   heroEl.style.setProperty("--hp",p.toFixed(3));
+  heroEl.classList.toggle("hw",p>0.5);   // hero ya blanco: el cursor vuelve a ser naranja
   heroEl.style.color=`rgb(${fg},${fg},${fg})`;
   heroFill=`rgb(${fg},${fg},${Math.round(234*(1-p)+12*p)})`;
   if(RM)drawHero(3000,10,0);
@@ -529,5 +530,31 @@ $("docBtn").addEventListener("click",documentar);
 /* =====================================================================
    API DE PRUEBAS · acceso desde la consola del navegador (window.__SZ)
    ===================================================================== */
+// --- Cursor · círculo naranja con contorno que sigue al ratón; al pulsar se contrae y el aro engorda (eje de grosor) ---
+if(window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+  const cur=document.createElement("div");cur.id="cursorSZ";document.body.appendChild(cur);
+  document.documentElement.classList.add("cc");
+  let blanco=false;
+  const esTexto=el=>el&&el.closest&&el.closest("input[type=text],input[type=number],[contenteditable]");
+  function colorSegunFondo(el){
+    const hero=el&&el.closest("#hero");
+    const b=(hero&&!hero.classList.contains("hw"))||!!(el&&el.closest("footer"));
+    if(b!==blanco){blanco=b;cur.classList.toggle("blanco",b)}
+  }
+  window.addEventListener("pointermove",e=>{
+    if(e.pointerType!=="mouse")return;
+    cur.style.transform=`translate(${e.clientX}px,${e.clientY}px)`;
+    colorSegunFondo(e.target);
+    cur.classList.toggle("on",!esTexto(e.target));   // sobre un campo de texto se ve el cursor de texto normal
+  },{passive:true});
+  document.addEventListener("mouseleave",()=>cur.classList.remove("on"));
+  window.addEventListener("pointerdown",e=>{
+    if(e.pointerType!=="mouse"||e.button!==0)return;
+    cur.classList.add("down");
+  },{passive:true});
+  window.addEventListener("pointerup",()=>cur.classList.remove("down"),{passive:true});
+  window.addEventListener("blur",()=>cur.classList.remove("down"));
+}
+
 window.__SZ={textWidth,weights,st,go,S,documentar,compute,heroState,drawHero};
 })();
